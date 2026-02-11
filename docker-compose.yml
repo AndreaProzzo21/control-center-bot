@@ -1,0 +1,19 @@
+services:
+  control-center-bot:
+    container_name: control_center_bot
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs  
+    networks:
+      - control_center_net
+      - big-bear-n8n_default
+    restart: unless-stopped
+
+networks:
+  control_center_net:
+    external: true
+  big-bear-n8n_default:
+    external: true
+ 
